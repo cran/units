@@ -11,6 +11,27 @@ Rcpp::Rostream<true>&  Rcpp::Rcout = Rcpp::Rcpp_cout_get();
 Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 #endif
 
+// mixed_prepare
+SEXP mixed_prepare(List x);
+RcppExport SEXP _units_mixed_prepare(SEXP xSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::traits::input_parameter< List >::type x(xSEXP);
+    rcpp_result_gen = Rcpp::wrap(mixed_prepare(x));
+    return rcpp_result_gen;
+END_RCPP
+}
+// mixed_reconstruct
+List mixed_reconstruct(NumericVector values, RObject unit);
+RcppExport SEXP _units_mixed_reconstruct(SEXP valuesSEXP, SEXP unitSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::traits::input_parameter< NumericVector >::type values(valuesSEXP);
+    Rcpp::traits::input_parameter< RObject >::type unit(unitSEXP);
+    rcpp_result_gen = Rcpp::wrap(mixed_reconstruct(values, unit));
+    return rcpp_result_gen;
+END_RCPP
+}
 // parse_unit
 SEXP parse_unit(std::string_view x, bool strict);
 RcppExport SEXP _units_parse_unit(SEXP xSEXP, SEXP strictSEXP) {
@@ -83,44 +104,6 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< std::string >::type to(toSEXP);
     rcpp_result_gen = Rcpp::wrap(ud_convert_doubles(x, from, to));
     return rcpp_result_gen;
-END_RCPP
-}
-// ud_map_names
-void ud_map_names(CharacterVector names, xut_unit unit);
-RcppExport SEXP _units_ud_map_names(SEXP namesSEXP, SEXP unitSEXP) {
-BEGIN_RCPP
-    Rcpp::traits::input_parameter< CharacterVector >::type names(namesSEXP);
-    Rcpp::traits::input_parameter< xut_unit >::type unit(unitSEXP);
-    ud_map_names(names, unit);
-    return R_NilValue;
-END_RCPP
-}
-// ud_unmap_names
-void ud_unmap_names(CharacterVector names);
-RcppExport SEXP _units_ud_unmap_names(SEXP namesSEXP) {
-BEGIN_RCPP
-    Rcpp::traits::input_parameter< CharacterVector >::type names(namesSEXP);
-    ud_unmap_names(names);
-    return R_NilValue;
-END_RCPP
-}
-// ud_map_symbols
-void ud_map_symbols(CharacterVector symbols, xut_unit unit);
-RcppExport SEXP _units_ud_map_symbols(SEXP symbolsSEXP, SEXP unitSEXP) {
-BEGIN_RCPP
-    Rcpp::traits::input_parameter< CharacterVector >::type symbols(symbolsSEXP);
-    Rcpp::traits::input_parameter< xut_unit >::type unit(unitSEXP);
-    ud_map_symbols(symbols, unit);
-    return R_NilValue;
-END_RCPP
-}
-// ud_unmap_symbols
-void ud_unmap_symbols(CharacterVector symbols);
-RcppExport SEXP _units_ud_unmap_symbols(SEXP symbolsSEXP) {
-BEGIN_RCPP
-    Rcpp::traits::input_parameter< CharacterVector >::type symbols(symbolsSEXP);
-    ud_unmap_symbols(symbols);
-    return R_NilValue;
 END_RCPP
 }
 // R_ut_get_dimensionless_unit_one
@@ -280,8 +263,34 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// ud_install
+CharacterVector ud_install(CharacterVector symbols, CharacterVector names, xut_unit unit, bool override);
+RcppExport SEXP _units_ud_install(SEXP symbolsSEXP, SEXP namesSEXP, SEXP unitSEXP, SEXP overrideSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::traits::input_parameter< CharacterVector >::type symbols(symbolsSEXP);
+    Rcpp::traits::input_parameter< CharacterVector >::type names(namesSEXP);
+    Rcpp::traits::input_parameter< xut_unit >::type unit(unitSEXP);
+    Rcpp::traits::input_parameter< bool >::type override(overrideSEXP);
+    rcpp_result_gen = Rcpp::wrap(ud_install(symbols, names, unit, override));
+    return rcpp_result_gen;
+END_RCPP
+}
+// ud_remove
+List ud_remove(CharacterVector symbols, CharacterVector names);
+RcppExport SEXP _units_ud_remove(SEXP symbolsSEXP, SEXP namesSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::traits::input_parameter< CharacterVector >::type symbols(symbolsSEXP);
+    Rcpp::traits::input_parameter< CharacterVector >::type names(namesSEXP);
+    rcpp_result_gen = Rcpp::wrap(ud_remove(symbols, names));
+    return rcpp_result_gen;
+END_RCPP
+}
 
 static const R_CallMethodDef CallEntries[] = {
+    {"_units_mixed_prepare", (DL_FUNC) &_units_mixed_prepare, 1},
+    {"_units_mixed_reconstruct", (DL_FUNC) &_units_mixed_reconstruct, 2},
     {"_units_parse_unit", (DL_FUNC) &_units_parse_unit, 2},
     {"_units_ud_exit", (DL_FUNC) &_units_ud_exit, 0},
     {"_units_ud_init", (DL_FUNC) &_units_ud_init, 1},
@@ -289,10 +298,6 @@ static const R_CallMethodDef CallEntries[] = {
     {"_units_ud_compare", (DL_FUNC) &_units_ud_compare, 4},
     {"_units_ud_convertible", (DL_FUNC) &_units_ud_convertible, 2},
     {"_units_ud_convert_doubles", (DL_FUNC) &_units_ud_convert_doubles, 3},
-    {"_units_ud_map_names", (DL_FUNC) &_units_ud_map_names, 2},
-    {"_units_ud_unmap_names", (DL_FUNC) &_units_ud_unmap_names, 1},
-    {"_units_ud_map_symbols", (DL_FUNC) &_units_ud_map_symbols, 2},
-    {"_units_ud_unmap_symbols", (DL_FUNC) &_units_ud_unmap_symbols, 1},
     {"_units_R_ut_get_dimensionless_unit_one", (DL_FUNC) &_units_R_ut_get_dimensionless_unit_one, 0},
     {"_units_R_ut_new_base_unit", (DL_FUNC) &_units_R_ut_new_base_unit, 0},
     {"_units_R_ut_new_dimensionless_unit", (DL_FUNC) &_units_R_ut_new_dimensionless_unit, 0},
@@ -308,6 +313,8 @@ static const R_CallMethodDef CallEntries[] = {
     {"_units_R_ut_log", (DL_FUNC) &_units_R_ut_log, 2},
     {"_units_R_ut_parse", (DL_FUNC) &_units_R_ut_parse, 1},
     {"_units_R_ut_format", (DL_FUNC) &_units_R_ut_format, 4},
+    {"_units_ud_install", (DL_FUNC) &_units_ud_install, 4},
+    {"_units_ud_remove", (DL_FUNC) &_units_ud_remove, 2},
     {NULL, NULL, 0}
 };
 

@@ -1,3 +1,60 @@
+# version 1.1-0
+
+* Document label parsing in `scale_{type}_units()`; #431
+
+* Add `[<-.mixed_units` method; #432
+
+* Several fixes in documentation files; #433 @tszberkowitz
+
+* Simplify unitless powers automatically; #435 addressing #179, #434
+
+* Register ASCII versions of user-defined units; addressing #437
+
+* Reject unit exponents beyond udunits' own limit of ±255 in the tokenizer
+  instead of expanding them into repeated symbols, which made
+  `as_units("x-911543")` take minutes to fail; #439 addressing #438 @billdenney
+
+* `as_units()` consults udunits once per distinct symbol instead of once per
+  repetition of a symbol, and reports each unrecognized symbol once; #441
+  addressing #440 @billdenney
+
+* Format units longer than 255 bytes in full instead of silently truncating
+  them, which made e.g. `convert_to_base()` fail on such units; #444 @billdenney
+
+* Convert once per distinct pair of units instead of once per element in
+  `ud_convert()`, `ud_are_convertible()` and so in every conversion of `units`
+  objects, and parse each distinct unit once in `mixed_units()` and in
+  `set_units()` on mixed units; e.g., `set_units(x, km)` on 1e6 values takes
+  2 ms instead of 11 s; #445 @billdenney
+
+* Process `mixed_units` elements in groups of the same unit instead of one by
+  one in `mixed_units()`, `set_units()`, arithmetic and comparison operators,
+  and `drop_units()`; #455 addressing #446 @niklhart
+
+* Print names of `mixed_units` elements; #457 addressing #172 @gezerui888
+
+* Fix spacing in `str()` output for `units` objects with R >= 4.7, where
+  `str()` no longer starts with a blank; #450
+
+* Rework `install_unit()` and `remove_unit()`; #449, #452 addressing #448, #451:
+  - an installation either succeeds as a whole or maps nothing;
+  - symbols and names for units that already have one are installed as
+    aliases, e.g., `install_unit("deg2", "1 degree")`;
+  - symbols and names that udunits already reads as a different unit are
+    refused, as they would otherwise silently redefine it (e.g., a name `"m"`,
+    or a symbol `"km"`) or never be reached (e.g., a symbol `"gal"`, which the
+    database name wins over), including names that only differ in case from a
+    symbol (e.g., `"KG"`), and so are ids that udunits does not read back as
+    the new unit (e.g., `"zz1"`);
+  - `NA`, empty, and invalid strings in the current locale are refused;
+  - `remove_unit()` undoes only what `install_unit()` did, so it no longer
+    strips the symbol or name of the unit an alias points to, and it leaves
+    symbols and names from the database untouched with a warning;
+  - new argument `override` to redefine symbols and names from the database
+    on purpose, e.g., `install_unit("gal", "1 gallon", override = TRUE)`; the
+    database mappings set aside are reported, and `remove_unit()` restores
+    them.
+
 # version 1.0-1
 
 * Add internal workaround for udunits2 bug with parsing of units that contain

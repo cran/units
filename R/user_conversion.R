@@ -6,7 +6,36 @@
 #'
 #' At least one symbol or name is expected, but multiple symbols and/or names
 #' can be installed (and thus mapped to the same unit) or removed at the same
-#' time. The \code{def} argument enables arbitrary relationships with existing
+#' time. If \code{def} resolves to a unit that already has a symbol (resp.
+#' name), the new symbols (resp. names) are installed as aliases: they can be
+#' used as input, but the unit keeps its own symbol (resp. name) for output.
+#' Otherwise, the first symbol and the first name become those of the unit.
+#'
+#' An installation either succeeds as a whole or leaves the system unchanged:
+#' if any symbol or name is already read as a different unit, nothing is
+#' installed. Note that UDUNITS-2 reads an identifier by name (regardless of
+#' case), then by symbol, and then by removing a prefix, so a new symbol or
+#' name also collides with names or symbols of the other kind, with prefixed
+#' units (e.g., \code{"km"}), and, for names, with symbols that differ only in
+#' case (e.g., a name \code{"KG"} would shadow \code{"kg"}). Removing a symbol
+#' or name only undoes what \code{install_unit} did for it; symbols and names
+#' from the units database, or from anywhere else, are left untouched with a
+#' warning.
+#'
+#' To redefine a symbol or name from the database on purpose, use
+#' \code{override = TRUE}: the database mappings that give it another meaning
+#' are set aside (and reported with a message), and \code{remove_unit} puts
+#' them back. The new meaning also applies to prefixed forms (e.g., redefining
+#' \code{"gal"} redefines \code{"kgal"}), and to existing \code{units} objects
+#' that use the identifier, so it is best done at the start of a session.
+#' Identifiers installed by \code{install_unit} cannot be overridden, but must
+#' be removed first, and other identifiers that a new name would shadow are
+#' still refused. As names are matched regardless of case, overriding a symbol
+#' also sets aside a database name spelled the same in any letter case (e.g.,
+#' overriding the symbol \code{"gal"} makes \code{"Gal"} unavailable until it
+#' is removed); override the name instead to redefine every spelling.
+#'
+#' The \code{def} argument enables arbitrary relationships with existing
 #' units using UDUNITS-2 syntax:
 #' \tabular{llll}{
 #'   \strong{String Type} \tab \strong{Using Names} \tab \strong{Using Symbols}
@@ -35,6 +64,8 @@
 #'   \item a relationship with existing units (see details for the syntax).
 #' }
 #' @param name a vector of names to be installed/removed.
+#' @param override logical; if \code{TRUE}, symbols and names that are read as a
+#' different unit in the units database are redefined (see details).
 #'
 #' @examples
 #' # define a fortnight
@@ -67,12 +98,19 @@
 #' # clean up
 #' remove_unit(c("cell", cfu_symbols), cfu_names)
 #'
+#' # redefine "gal" (in the database, the unit of acceleration cm/s^2)
+#' install_unit("gal", "1 gallon", override = TRUE)
+#' set_units(set_units(1, gal), L)
+#' # clean up: "gal" is cm/s^2 again
+#' remove_unit("gal")
+#' set_units(set_units(1, gal), cm/s^2)
+#'
 #' @export
-install_unit <- function(symbol=character(0), def=character(0), name=character(0)) {
+install_unit <- function(symbol=character(0), def=character(0), name=character(0),
+                         override=FALSE) {
   stopifnot(is.character(def), length(def) < 2)
-  stopifnot(is.character(symbol), is.character(name))
-  if (!length(symbol) && !length(name))
-    stop("at least one symbol or name must be specified")
+  stopifnot(is.logical(override), length(override) == 1, !is.na(override))
+  .check_ids(symbol, name)
 
   # workaround for https://github.com/r-quantities/units/issues/289
   if (any(grepl("%", c(symbol, name), fixed=TRUE)))
@@ -87,17 +125,34 @@ install_unit <- function(symbol=character(0), def=character(0), name=character(0
     ut_unit <- R_ut_parse(def)
   }
 
-  ud_map_symbols(symbol, ut_unit)
-  ud_map_names(name, ut_unit)
+  was <- ud_install(symbol, name, ut_unit, override)
+  if (length(was))
+    message("redefined ", paste(was, collapse = ", "))
+  invisible(NULL)
+}
+
+.check_ids <- function(symbol, name) {
+  stopifnot(is.character(symbol), is.character(name))
+  if (!length(symbol) && !length(name))
+    stop("at least one symbol or name must be specified")
+  if (!all(validEnc(c(symbol, name))))
+    stop("symbols and names must be valid strings in the current locale")
 }
 
 #' @rdname install_unit
 #' @export
 remove_unit <- function(symbol=character(0), name=character(0)) {
-  stopifnot(is.character(symbol), is.character(name))
-  if (!length(symbol) && !length(name))
-    stop("at least one symbol or name must be specified")
+  .check_ids(symbol, name)
 
-  ud_unmap_symbols(symbol)
-  ud_unmap_names(name)
+  res <- ud_remove(symbol, name)
+  if (length(res$lost)) # nocov start
+    warning("could not restore the database ", paste(res$lost, collapse = ", "),
+            "; reload the database with load_units_xml()", call. = FALSE)
+  # nocov end
+  if (length(res$foreign))
+    warning("not installed by install_unit(), left unchanged: ",
+            paste0("'", res$foreign, "'", collapse = ", "),
+            "; use install_unit(..., override = TRUE) to redefine them",
+            call. = FALSE)
+  invisible(NULL)
 }

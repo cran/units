@@ -10,7 +10,7 @@
 #' @export
 #'
 #' @param bare_expression a bare R expression describing units. Must be valid R
-#'   syntax (reserved R syntax words like \code{in} must be backticked)
+#'   syntax (reserved R syntax words like \code{in} must be backticked).
 #'
 #' @examples
 #' # The easiest way to assign units to a numeric vector is like this:
@@ -155,8 +155,10 @@ as_units.symbolic_units <- function(x, value, ...) {
 }
 
 #' @examples
+#' 
+#' # Use difftime object as units
 #' s = Sys.time()
-#' d  = s - (s+1)
+#' d = s - (s+1)
 #' as_units(d)
 #'
 #' @name units
@@ -225,12 +227,12 @@ pc_and <- function(..., sep = "") {
 #' @name units
 #' @export
 #'
-#' @param check_is_valid throw an error if all the unit symbols are not either
-#'   recognized by udunits2, or a custom
-#'   user defined via \code{install_unit()}. If \code{FALSE}, no check
+#' @param check_is_valid throw an error if all the unit symbols are either not
+#'   recognized by udunits2 or not custom units
+#'   defined via \code{install_unit()}. If \code{FALSE}, no check
 #'   for validity is performed.
 #'
-#' @param force_single_symbol Whether to perform no string parsing and force
+#' @param force_single_symbol whether to perform no string parsing and force
 #'   treatment of the string as a single symbol.
 #'
 #' @section Character strings:
@@ -269,7 +271,7 @@ pc_and <- function(..., sep = "") {
 #'   otherwise encouraged to use \code{R}'s date and time functionality provided
 #'   by \code{Date} and \code{POSIXt} classes.
 #'
-#' @note By default, unit names are automatically substituted with unit names
+#' @note By default, unit names are automatically substituted with unit symbols
 #'   (e.g., kilogram --> kg). To turn off this behavior, set
 #'   \code{units_options(auto_convert_names_to_symbols = FALSE)}
 #'
@@ -296,8 +298,11 @@ as_units.character <- function(x, ...,
     return(symbolic_unit(x, check_is_valid = check_is_valid))         # nocov
   }
 
+  # the tokenizer repeats a symbol once per unit of exponent, so consult
+  # udunits once per distinct symbol rather than once per repetition
+  vars <- unique(c(su$numerator, su$denominator))
+
   if (check_is_valid) {
-    vars <- c(su$numerator, su$denominator)
     valid <- vapply(vars, ud_is_parseable, logical(1L))
     if (!all(valid))
       stop(.msg_units_not_recognized(vars[!valid], x), call. = FALSE)
@@ -306,8 +311,9 @@ as_units.character <- function(x, ...,
   if (units_options("auto_convert_names_to_symbols")) {
     name_to_symbol <- function(chr)
       if (ud_is_parseable(chr) && length(sym <- ud_get_symbol(chr))) sym else chr
-    su$numerator <- vapply(su$numerator, name_to_symbol, character(1), USE.NAMES=FALSE)
-    su$denominator <- vapply(su$denominator, name_to_symbol, character(1), USE.NAMES=FALSE)
+    symbols <- vapply(vars, name_to_symbol, character(1), USE.NAMES=FALSE)
+    su$numerator <- symbols[match(su$numerator, vars)]
+    su$denominator <- symbols[match(su$denominator, vars)]
   }
 
   if (is.na(.units.simplify())) {
