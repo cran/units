@@ -1,8 +1,8 @@
-f033ae6cd2a0ed98db247fb890035cf8 *DESCRIPTION
-7dc6add6f00eda007f5c7afae8c0af4f *NAMESPACE
-e5c0e9bf7090bd9fcdf4628961e8a773 *NEWS.md
+327ddf2655afc3dc0423b953eb520620 *DESCRIPTION
+761ccf0cf849aba926d89639867e914e *NAMESPACE
+1d3dcc8b061f48e226b7e29879a4b7eb *NEWS.md
 9e600402a4993b313654ee4544fe6662 *R/RcppExports.R
-1f3fe88a4d057d844dc002f36efc80a9 *R/arith.R
+3d709ea68846aaf25346a0714ae41b19 *R/arith.R
 3d5be888d60155e2cbcecb3ae0b943d8 *R/conversion.R
 a3a92eeb9b9638d6cb972b622ada675c *R/database.R
 e03ec3dfab5fe5c9a99b37fb1e276565 *R/defunct.R
@@ -23,7 +23,7 @@ c547a142f85f398e8df77a5051c08c31 *R/user_conversion.R
 53e09d6dfb87dda6132420af286ac15e *R/valid_udunits.R
 57a094e398fe021e65349fff5c065398 *build/vignette.rds
 5cc65e8e0f99d3c430cc7da84dfdfe26 *cleanup
-20a56fd4fba3bdabbb9c205e156381d2 *configure
+942a34cb2e35d5e05df9c489b79abafa *configure
 216df3cfb129d84c89df2e2f2f9aca89 *configure.ac
 2fdd3ab2548ca877fa97e90a68b4949b *demo/00Index
 ef1d34304c55864aea013e1e2f45b747 *demo/cf.R
@@ -35,7 +35,7 @@ a3401de1acc3a0ee1e5e97383f41977a *inst/doc/measurement_units_in_R.R
 b4247b1f0e673cfb3f5f207bb2e50883 *inst/doc/measurement_units_in_R.html
 19b7e28d19662620249525f545690cfd *inst/doc/units.R
 5d0f96470b7248b86bf0f42ba6f7968c *inst/doc/units.Rmd
-56d6cb86d25f4b033daa186d780531f0 *inst/doc/units.html
+696e29cc2f2c162f90f8887c97cbfbd4 *inst/doc/units.html
 26f28956899a13203f9d11baf0f03a1d *inst/share/udunits/udunits2-accepted.xml
 cf5342a71d0250353fda59ad83c35a9e *inst/share/udunits/udunits2-base.xml
 3048eb714b4ef1405b5e00e00f857626 *inst/share/udunits/udunits2-common.xml
