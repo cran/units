@@ -1,6 +1,6 @@
-327ddf2655afc3dc0423b953eb520620 *DESCRIPTION
+ef7fec3f18bb248e66333b0a13c0dc4f *DESCRIPTION
 761ccf0cf849aba926d89639867e914e *NAMESPACE
-1d3dcc8b061f48e226b7e29879a4b7eb *NEWS.md
+9be4feb943b65c529ab73fdb9f779536 *NEWS.md
 9e600402a4993b313654ee4544fe6662 *R/RcppExports.R
 3d709ea68846aaf25346a0714ae41b19 *R/arith.R
 3d5be888d60155e2cbcecb3ae0b943d8 *R/conversion.R
@@ -10,7 +10,7 @@ e03ec3dfab5fe5c9a99b37fb1e276565 *R/defunct.R
 707bb4ddf135df79cb72d7e6d25cf915 *R/init.R
 edea439e24e02bb96c71f9bec39b2aec *R/make_units.R
 c2710edbe2ac7bc666e9c6033801ca8d *R/math.R
-d75b08fe307b71b99dc0cbac08ef5cfa *R/misc.R
+43afc9e4e44cb1742246a015e407cd23 *R/misc.R
 cd0627584c7513f5f8691dca6645d8bd *R/mixed.R
 9010975fd9cc731a02ede9cb26526b45 *R/options.R
 c4fc002482c21aaa8c0f78320e6469ed *R/plot.R
@@ -23,7 +23,7 @@ c547a142f85f398e8df77a5051c08c31 *R/user_conversion.R
 53e09d6dfb87dda6132420af286ac15e *R/valid_udunits.R
 57a094e398fe021e65349fff5c065398 *build/vignette.rds
 5cc65e8e0f99d3c430cc7da84dfdfe26 *cleanup
-942a34cb2e35d5e05df9c489b79abafa *configure
+f8f4a34768ef472eef05414025441bec *configure
 216df3cfb129d84c89df2e2f2f9aca89 *configure.ac
 2fdd3ab2548ca877fa97e90a68b4949b *demo/00Index
 ef1d34304c55864aea013e1e2f45b747 *demo/cf.R
@@ -35,7 +35,7 @@ a3401de1acc3a0ee1e5e97383f41977a *inst/doc/measurement_units_in_R.R
 b4247b1f0e673cfb3f5f207bb2e50883 *inst/doc/measurement_units_in_R.html
 19b7e28d19662620249525f545690cfd *inst/doc/units.R
 5d0f96470b7248b86bf0f42ba6f7968c *inst/doc/units.Rmd
-696e29cc2f2c162f90f8887c97cbfbd4 *inst/doc/units.html
+c6ae5ef6c8d4ad2a49e888a947f868a8 *inst/doc/units.html
 26f28956899a13203f9d11baf0f03a1d *inst/share/udunits/udunits2-accepted.xml
 cf5342a71d0250353fda59ad83c35a9e *inst/share/udunits/udunits2-base.xml
 3048eb714b4ef1405b5e00e00f857626 *inst/share/udunits/udunits2-common.xml
@@ -113,7 +113,7 @@ a364b794c3d0ed1a9d75e6cc33b57a6f *tests/testthat/_snaps/tidyverse.md
 316e1ecc125f0347d97b1266053ef3ed *tests/testthat/test_arith.R
 3bd80eb7f30b75d0e85e1c1c6cb544b4 *tests/testthat/test_conversion.R
 5221fafdc8ed2f616e590867db39568f *tests/testthat/test_helpers.R
-5b438ea04b49163edd2780db5bfc5927 *tests/testthat/test_math.R
+646145762e9aaf416cdd33834b707379 *tests/testthat/test_math.R
 99491d75add5f82fbfbb770184240e2c *tests/testthat/test_misc.R
 cf75af3d3db4ff1f1b60a70d14c075ce *tests/testthat/test_mixed.R
 0a2056f49f0338299c6ed54406bf27a8 *tests/testthat/test_mixed_arithmetic.R
